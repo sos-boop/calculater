@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ethiopian Salary Tax</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #121212; display: flex; justify-content: center; padding: 40px; }
+        .tax-card { background: #1e1e1e; color: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); width: 380px; }
+        h2 { color: #00d1b2; margin-bottom: 25px; text-align: center; }
+        .input-group { margin-bottom: 15px; }
+        input { width: 100%; padding: 12px; background: #2a2a2a; border: 1px solid #333; color: white; border-radius: 8px; box-sizing: border-box; font-size: 1rem; }
+        button { width: 100%; padding: 12px; background: #00d1b2; color: #121212; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 1rem; margin-top: 10px; }
+        .data-row { display: flex; justify-content: space-between; margin-top: 15px; border-bottom: 1px solid #333; padding-bottom: 5px; }
+        .net-result { font-size: 1.4rem; color: #00d1b2; font-weight: bold; text-align: center; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="tax-card">
+        <h2>Tax Calculator</h2>
+        <div class="input-group">
+            <input type="number" id="gross" placeholder="Monthly Gross Salary (ETB)">
+        </div>
+        <button onclick="runTax()">Calculate Net Pay</button>
+        <div id="res">
+            <div class="data-row"><span>Pension (7%):</span> <span id="pension">0.00</span></div>
+            <div class="data-row"><span>Taxable Income:</span> <span id="taxable">0.00</span></div>
+            <div class="data-row"><span>Income Tax:</span> <span id="incomeTax">0.00</span></div>
+            <div class="net-result" id="net">0.00 ETB</div>
+        </div>
+    </div>
+
+    <script>
+        function runTax() {
+            const gross = parseFloat(document.getElementById('gross').value);
+            if (!gross) return;
+
+            const pension = gross * 0.07;
+            const taxable = gross - pension;
+            let tax = 0;
+
+            if (taxable <= 600) tax = 0;
+            else if (taxable <= 1650) tax = (taxable * 0.10) - 60;
+            else if (taxable <= 3200) tax = (taxable * 0.15) - 142.5;
+            else if (taxable <= 5250) tax = (taxable * 0.20) - 302.5;
+            else if (taxable <= 7800) tax = (taxable * 0.25) - 565;
+            else if (taxable <= 10900) tax = (taxable * 0.30) - 955;
+            else tax = (taxable * 0.35) - 1500;
+
+            document.getElementById('pension').innerText = pension.toFixed(2);
+            document.getElementById('taxable').innerText = taxable.toFixed(2);
+            document.getElementById('incomeTax').innerText = tax.toFixed(2);
+            document.getElementById('net').innerText = (gross - pension - tax).toFixed(2) + " ETB";
+        }
+    </script>
+</body>
+</html>
